@@ -226,6 +226,12 @@ vim.keymap.set("n", "[c", ":cprev<CR>", { desc = "Go to prev quickfix item" })
 ---
 --- Section: Plugins
 ---
+local function plugin_config(name)
+  return function()
+    require("config.plugins." .. name).setup()
+  end
+end
+
 require("lazy").setup({
   spec = {
     {
@@ -243,12 +249,12 @@ require("lazy").setup({
       "folke/snacks.nvim",
       lazy = false,
       priority = 1000,
-      config = require("config.plugins.snacks").setup,
+      config = plugin_config("snacks"),
     },
     {
       "folke/trouble.nvim",
       cmd = { "ToggleTrouble", "Trouble" },
-      config = require("config.plugins.trouble").setup,
+      config = plugin_config("trouble"),
     },
     {
       "folke/ts-comments.nvim",
@@ -268,29 +274,40 @@ require("lazy").setup({
     {
       "rmagatti/auto-session",
       cmd = "SessionRestore",
-      config = require("config.plugins.auto-session").setup,
+      config = plugin_config("auto-session"),
     },
     {
       "catppuccin/nvim",
       name = "catppuccin",
-      config = require("config.plugins.catppuccin").setup,
+      config = plugin_config("catppuccin"),
     },
     {
       "stevearc/quicker.nvim",
       event = "FileType qf",
-      config = require("config.plugins.quicker").setup,
+      config = plugin_config("quicker"),
     },
     {
       "eero-lehtinen/oklch-color-picker.nvim",
       version = "*",
       cmd = "ColorPickerToggle",
-      event = "VeryLazy",
-      config = require("config.plugins.color-picker").setup,
+      ft = {
+        "css",
+        "html",
+        "javascript",
+        "javascriptreact",
+        "hlsl",
+        "scss",
+        "slang",
+        "templ",
+        "typescript",
+        "typescriptreact",
+      },
+      config = plugin_config("color-picker"),
     },
     {
       "kevinhwang91/nvim-hlslens",
       keys = { "n", "N", "*", "#", "/", "?" },
-      config = require("config.plugins.hllens").setup,
+      config = plugin_config("hllens"),
     },
     {
       "petertriho/nvim-scrollbar",
@@ -298,20 +315,20 @@ require("lazy").setup({
       cmd = "ToggleScrollbar",
       event = "VeryLazy",
       dependencies = { "kevinhwang91/nvim-hlslens" },
-      config = require("config.plugins.scrollbar").setup,
+      config = plugin_config("scrollbar"),
     },
     {
       "lewis6991/satellite.nvim",
       enabled = true,
       cmd = { "SatelliteDisable", "SatelliteEnable", "SatelliteRefresh" },
       event = "VeryLazy",
-      config = require("config.plugins.satellite").setup,
+      config = plugin_config("satellite"),
     },
     {
       "stevearc/conform.nvim",
       cmd = { "Format", "FormatWithBiome", "FormatWithLsp", "FormatWithPrettier" },
       keys = { { "<leader>m", "<CMD>Format<CR>", desc = "Format" } },
-      config = require("config.plugins.conform").setup,
+      config = plugin_config("conform"),
     },
     {
       "axelvc/template-string.nvim",
@@ -330,32 +347,32 @@ require("lazy").setup({
     },
     {
       "windwp/nvim-autopairs",
-      event = "VeryLazy", --- event = "InsertEnter",
-      config = require("config.plugins.autopairs").setup,
+      event = "InsertEnter",
+      config = plugin_config("autopairs"),
     },
     {
       "windwp/nvim-ts-autotag",
       enabled = false,
       ft = { "javascript", "typescript", "javascriptreact", "typescriptreact", "html", "templ" },
-      config = require("config.plugins.autotag").setup,
+      config = plugin_config("autotag"),
     },
     {
       "shortcuts/no-neck-pain.nvim",
       cmd = "ToggleZenMode",
       keys = { { "<leader>z", "<CMD>ToggleZenMode<CR>" }, desc = "Toggle Zen Mode" },
       version = "*",
-      config = require("config.plugins.no-neck-pain").setup,
+      config = plugin_config("no-neck-pain"),
     },
     {
       "nvim-tree/nvim-tree.lua",
       keys = { "<leader>j" },
       cmd = { "NvimTreeFindFile", "NvimTreeOpen" },
-      config = require("config.plugins.nvim-tree").setup,
+      config = plugin_config("nvim-tree"),
     },
     {
       "stevearc/oil.nvim",
       keys = { { "<leader>x", ":Oil<CR>" }, desc = "Show Oil" },
-      config = require("config.plugins.oil").setup,
+      config = plugin_config("oil"),
     },
     {
       "mason-org/mason-lspconfig.nvim",
@@ -371,24 +388,24 @@ require("lazy").setup({
         "MasonUninstall",
         "MasonUninstallAll",
       },
-      config = require("config.plugins.mason").setup,
+      config = plugin_config("mason"),
     },
     {
       "neovim/nvim-lspconfig",
       event = { "BufReadPre", "BufNewFile" },
       dependencies = { "b0o/schemastore.nvim" },
-      config = require("config.plugins.lsp").setup,
+      config = plugin_config("lsp"),
     },
     {
       "saghen/blink.cmp",
       version = "1.*",
-      event = "VeryLazy",
+      event = { "InsertEnter", "CmdlineEnter" },
+      cmd = "ToggleCompletion",
       opts_extend = { "sources.default" },
-      config = require("config.plugins.blink").setup,
+      config = plugin_config("blink"),
     },
     {
       "MagicDuck/grug-far.nvim",
-      event = "VeryLazy",
       cmd = { "SearchFile", "SearchProject" },
       keys = {
         { "<leader>f", mode = "v",           ":SearchFileVisual<CR>",    desc = "Find in file (visual)" },
@@ -396,7 +413,7 @@ require("lazy").setup({
         { "<C-F>",     ":SearchFile<CR>",    desc = "Find in file" },
         { "<C-S>",     ":SearchProject<CR>", desc = "Find in project" },
       },
-      config = require("config.plugins.grug-far").setup,
+      config = plugin_config("grug-far"),
     },
     {
       enabled = false,
@@ -421,7 +438,7 @@ require("lazy").setup({
           end,
         },
       },
-      config = require("config.plugins.leap").setup,
+      config = plugin_config("leap"),
     },
     {
       "Wansmer/treesj",
@@ -436,13 +453,13 @@ require("lazy").setup({
       "NeogitOrg/neogit",
       cmd = "Neogit",
       dependencies = { "sindrets/diffview.nvim" },
-      config = require("config.plugins.neogit").setup,
+      config = plugin_config("neogit"),
     },
     {
       "lewis6991/gitsigns.nvim",
       keys = { "]g", "[g", "gl" },
       cmd = { "Gitsigns", "ToggleGitBlame", "ToggleGitSigns" },
-      config = require("config.plugins.gitsigns").setup,
+      config = plugin_config("gitsigns"),
     },
     {
       "mrjones2014/smart-splits.nvim",
@@ -454,13 +471,17 @@ require("lazy").setup({
         { "<C-l>", function() require('smart-splits').move_cursor_right() end, desc = "Move cursor right" },
         -- stylua: ignore end
       },
-      config = require("config.plugins.smart-splits").setup,
+      config = plugin_config("smart-splits"),
     },
     {
       "jake-stewart/multicursor.nvim",
-      event = "VeryLazy",
       branch = "1.0",
-      config = require("config.plugins.multicursor").setup,
+      keys = {
+        { "<C-n>", mode = { "n", "v" } },
+        { "I", mode = "v" },
+        { "A", mode = "v" },
+      },
+      config = plugin_config("multicursor"),
     },
     {
       "wurli/visimatch.nvim",
@@ -469,14 +490,14 @@ require("lazy").setup({
     },
     {
       "RRethy/vim-illuminate",
-      event = "VeryLazy",
-      config = require("config.plugins.illuminate").setup,
+      cmd = "ToggleIlluminate",
+      config = plugin_config("illuminate"),
     },
     {
       "nvim-treesitter/nvim-treesitter-context",
       enabled = true,
       cmd = "ToggleTreesitterContext",
-      config = require("config.plugins.treesitter-context").setup,
+      config = plugin_config("treesitter-context"),
     },
     {
       "nvim-treesitter/nvim-treesitter-textobjects",
@@ -511,19 +532,25 @@ require("lazy").setup({
       event = { "BufReadPost", "BufNewFile" },
       branch = "main",
       build = ":TSUpdate",
-      config = require("config.plugins.treesitter").setup,
+      config = plugin_config("treesitter"),
     },
     {
       "kevinhwang91/nvim-ufo",
       event = "VeryLazy",
       dependencies = { "kevinhwang91/promise-async" },
-      config = require("config.plugins.ufo").setup,
+      config = plugin_config("ufo"),
     },
     {
       "monaqa/dial.nvim",
       keys = { "<C-a>", "<C-x>" },
-      config = require("config.plugins.dial").setup,
+      config = plugin_config("dial"),
     },
+  },
+  pkg = {
+    enabled = false,
+  },
+  rocks = {
+    enabled = false,
   },
   performance = {
     cache = {

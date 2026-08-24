@@ -40,32 +40,64 @@ local parsers = {
   "zig",
 }
 
-local function parser_exists(lang)
-  if type(lang) ~= "string" then
-    return false
+local enabled = {}
+for _, lang in ipairs(parsers) do
+  enabled[lang] = true
+end
+
+local function start(bufnr)
+  if not vim.api.nvim_buf_is_loaded(bufnr) then
+    return
   end
-  return #vim.api.nvim_get_runtime_file("parser/" .. lang .. ".so", false) > 0
+
+  local filetype = vim.bo[bufnr].filetype
+  local buftype = vim.bo[bufnr].buftype
+
+  if filetype == "" or filetype == "bigfile" or buftype ~= "" then
+    return
+  end
+
+  local lang = vim.treesitter.language.get_lang(filetype) or filetype
+  if not enabled[lang] then
+    return
+  end
+
+  pcall(vim.treesitter.start, bufnr, lang)
 end
 
 M.setup = function()
-  local plugin = require("nvim-treesitter")
-  plugin.setup({})
-
-  vim.defer_fn(function()
-    plugin.install(parsers)
-  end, 100)
-
   vim.treesitter.language.register("markdown", "mdc")
   vim.treesitter.language.register("markdown", "mdx")
 
-  vim.api.nvim_create_autocmd('FileType', {
-    callback = function(args)
-      local lang = vim.treesitter.language.get_lang(args.match)
-      if lang and parser_exists(lang) then
-        pcall(vim.treesitter.start, args.buf, lang)
-      end
+  local plugin = require("nvim-treesitter")
+  local installed = {}
+
+  for _, lang in ipairs(plugin.get_installed("parsers")) do
+    installed[lang] = true
+  end
+
+  local missing = {}
+  for _, lang in ipairs(parsers) do
+    if not installed[lang] then
+      missing[#missing + 1] = lang
+    end
+  end
+
+  if #missing > 0 then
+    plugin.install(missing, { summary = true })
+  end
+
+  local group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true })
+
+  vim.api.nvim_create_autocmd("FileType", {
+    group = group,
+    callback = function(event)
+      start(event.buf)
     end,
   })
+
+  -- The plugin loads on BufReadPost, so FileType may already have fired.
+  start(vim.api.nvim_get_current_buf())
 end
 
 return M
