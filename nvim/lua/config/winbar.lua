@@ -57,6 +57,10 @@ local severity_icon = {
 ---@param buf_id integer | nil
 ---@return string
 local function get_diagnostics(buf_id)
+  if not _G.show_diagnostics then
+    return ""
+  end
+
   local d_count = vim.diagnostic.count(buf_id)
   local d_parts = {}
 

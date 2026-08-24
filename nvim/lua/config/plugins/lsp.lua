@@ -144,6 +144,11 @@ M.setup = function()
 
   --- TYPESCRIPT
   vim.lsp.config("tsgo", {
+    cmd = {
+      vim.fn.stdpath("data") .. "/mason/bin/tsgo",
+      "--lsp",
+      "--stdio",
+    },
     settings = {
       typescript = {
         suggest = {

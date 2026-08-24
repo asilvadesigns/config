@@ -399,6 +399,7 @@ require("lazy").setup({
       config = require("config.plugins.grug-far").setup,
     },
     {
+      enabled = false,
       url = "https://codeberg.org/andyg/leap.nvim",
       keys = {
         {
@@ -700,6 +701,9 @@ end, {})
 vim.api.nvim_create_user_command("ToggleDiagnostics", function()
   _G.show_diagnostics = not _G.show_diagnostics
   vim.diagnostic.enable(_G.show_diagnostics)
+
+  --- update winbar
+  vim.api.nvim_exec_autocmds("User", { pattern = "RefreshWinbar" })
 end, {})
 
 vim.api.nvim_create_user_command("ToggleDiagnosticText", function()
@@ -714,6 +718,9 @@ vim.api.nvim_create_user_command("ToggleDiagnosticText", function()
     end
     vim.diagnostic.config({ virtual_text = _G.show_diagnostics_text })
   end
+
+  --- update winbar
+  vim.api.nvim_exec_autocmds("User", { pattern = "RefreshWinbar" })
 end, {})
 
 vim.api.nvim_create_user_command("ToggleDiagnosticUnderline", function()
@@ -728,6 +735,9 @@ vim.api.nvim_create_user_command("ToggleDiagnosticUnderline", function()
     end
     vim.diagnostic.config({ underline = _G.show_diagnostics_underline })
   end
+
+  --- update winbar
+  vim.api.nvim_exec_autocmds("User", { pattern = "RefreshWinbar" })
 end, {})
 
 --- @type table<string, boolean>
