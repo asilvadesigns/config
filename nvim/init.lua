@@ -311,15 +311,22 @@ require("lazy").setup({
     },
     {
       "petertriho/nvim-scrollbar",
-      enabled = false,
+      enabled = true,
       cmd = "ToggleScrollbar",
       event = "VeryLazy",
       dependencies = { "kevinhwang91/nvim-hlslens" },
       config = plugin_config("scrollbar"),
     },
     {
+      "dstein64/nvim-scrollview",
+      enabled = false,
+      cmd = { "ScrollViewDisable", "ScrollViewEnable", "ScrollViewRefresh", "ScrollViewToggle" },
+      event = "VeryLazy",
+      config = plugin_config("scrollview"),
+    },
+    {
       "lewis6991/satellite.nvim",
-      enabled = true,
+      enabled = false,
       cmd = { "SatelliteDisable", "SatelliteEnable", "SatelliteRefresh" },
       event = "VeryLazy",
       config = plugin_config("satellite"),
@@ -583,7 +590,7 @@ require("lazy").setup({
 })
 
 require("config.lastplace")
-require("config.plugins.satellite").register_commands()
+require("config.plugins.scrollview").register_commands()
 require("config.tabbar")
 require("config.winbar")
 

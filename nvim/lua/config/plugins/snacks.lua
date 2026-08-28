@@ -210,8 +210,8 @@ M.setup = function()
           vim.cmd("DisableLineWrap")
         end
 
-        if vim.fn.exists(":SatelliteDisable") > 0 then
-          vim.cmd("SatelliteDisable")
+        if vim.fn.exists(":ScrollViewDisable") > 0 then
+          vim.cmd("ScrollViewDisable")
         end
 
         if vim.fn.exists(":NoMatchParen") > 0 then

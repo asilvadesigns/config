@@ -1,5 +1,14 @@
 {
   "trustedformulae": [
-    "joshmedeski/sesh/sesh"
+    "ariga/tap/atlas",
+    "hashicorp/tap/vault",
+    "joshmedeski/sesh/sesh",
+    "libsql/sqld/libsql-server",
+    "louisbrunner/valgrind/valgrind",
+    "planetscale/tap/pscale",
+    "tursodatabase/tap/turso"
+  ],
+  "trustedcasks": [
+    "go-task/tap/go-task"
   ]
 }
