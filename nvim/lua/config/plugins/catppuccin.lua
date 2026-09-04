@@ -89,8 +89,6 @@ local get_colors = function(c, cbg, bg, separator_bg)
     StatusLineLocal = { fg = separator_bg, bg = c.base },
     StatusLineLocalNC = { fg = separator_bg, bg = c.base },
 
-    Todo = { fg = c.text, bg = c.base },
-
     TabLine = { bg = c.mantle },
     TreesitterContextBottom = { underline = true },
     TreesitterContextLineNumber = { underline = true },
@@ -142,23 +140,22 @@ M.setup = function()
     },
     color_overrides = overrides(),
     highlight_overrides = {
-      latte = function(c)
-        bg = utils.darken(c.overlay1, 0.15, c.base)
-        cbg = utils.darken(c.overlay1, 0.08, c.base)
-
+      all = function(c)
+        local bg = utils.darken(c.overlay1, 0.15, c.base)
+        local cbg = utils.darken(c.overlay1, 0.08, c.base)
         local separator_bg = utils.darken(c.surface1, 0.30, c.base)
-        local colors = get_colors(c, cbg, bg, separator_bg)
 
-        return colors
+        return get_colors(c, cbg, bg, separator_bg)
+      end,
+      latte = function(c)
+        return {
+          Todo = { fg = c.text, bg = c.base },
+        }
       end,
       frappe = function(c)
-        local bg = utils.darken(c.surface0, 0.80, c.base)
-        local cbg = utils.darken(c.surface0, 0.80, c.base)
-
-        local separator_bg = utils.darken(c.surface1, 0.30, c.base)
         local emphasis = { fg = c.text, style = {}, bold = false }
         local mono = { fg = c.text, style = {} }
-        local colors = get_colors(c, cbg, bg, separator_bg)
+        local colors = {}
 
         -- Monochrome groups (all use fg = c.text)
         local mono_groups = {
