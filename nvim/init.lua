@@ -4,7 +4,7 @@
 _G.enable_auto_pair = false
 _G.enable_autocompletion = false
 _G.enable_color_picker = true
-_G.enable_dark_mode = true
+_G.enable_dark_mode = false
 _G.enable_syntax_highlight = true
 _G.enable_line_wrap = false
 _G.enable_smooth_scroll = false

@@ -1,8 +1,8 @@
 # THEMEs: light
-# theme = "iTerm2 Solarized Light"
+theme = "iTerm2 Solarized Light"
 
 # THEMEs: dark
-theme = "Catppuccin Frappe"
+# theme = "Catppuccin Frappe"
 
 # Font
 # font-family = "Iosevka Nerd Font Mono"
@@ -26,7 +26,7 @@ adjust-cursor-height = -2
 font-size = 14
 
 font-thicken = true
-font-thicken-strength = 0
+font-thicken-strength = 128
 # disable ligatures
 font-feature = -calt
 font-feature = -liga
