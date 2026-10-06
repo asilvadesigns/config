@@ -1,6 +1,8 @@
 local M = {}
 
 M.setup = function()
+  local highlight = require("oklch-color-picker").highlight
+
   ---@diagnostic disable-next-line: missing-fields
   require("oklch-color-picker").setup({
     highlight = {
@@ -11,11 +13,13 @@ M.setup = function()
 
   vim.api.nvim_create_user_command("ColorPickerToggle", function()
     if _G.enable_color_picker then
-      require("oklch-color-picker").highlight.disable()
+      highlight.disable()
     else
-      require("oklch-color-picker").highlight.enable()
+      highlight.enable()
     end
-    _G.enable_color_picker = not _G.enable_color_picker
+
+    local ok, enabled = pcall(highlight.is_enabled)
+    _G.enable_color_picker = ok and enabled or not _G.enable_color_picker
   end, {})
 end
 

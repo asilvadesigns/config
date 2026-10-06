@@ -34,8 +34,6 @@ M.setup = function()
   })
   vim.lsp.enable("cssls")
 
-
-
   --- TAILWIND
   vim.lsp.config("tailwindcss", {
     filetypes = { "html", "css", "scss", "javascript", "javascriptreact", "typescript", "typescriptreact", "go", "templ" },
@@ -201,7 +199,10 @@ M.setup = function()
       end, opts)
 
       vim.keymap.set("n", "gd", function()
-        Snacks.picker.lsp_definitions({ include_current = false })
+        Snacks.picker.lsp_definitions({
+          include_current = false,
+          jump = { reuse_win = false },
+        })
       end, opts)
 
       vim.keymap.set("n", "gi", function()

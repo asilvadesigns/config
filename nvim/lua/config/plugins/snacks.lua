@@ -13,6 +13,19 @@ local Toggle = function(message, enabled)
   return status .. " Toggle " .. message
 end
 
+local color_picker_enabled = function()
+  if package.loaded["oklch-color-picker"] then
+    local ok, enabled = pcall(function()
+      return require("oklch-color-picker").highlight.is_enabled()
+    end)
+    if ok then
+      return enabled
+    end
+  end
+
+  return _G.enable_color_picker
+end
+
 ---@class PaletteEntry
 ---@field text string
 ---@field cmd string | fun(): nil
@@ -25,16 +38,17 @@ local command_palette_items = function()
     { text = "Copy file path (Relative)",                                   cmd = "CopyRelativePath" },
     { text = "Copy filetype",                                               cmd = "CopyFiletype" },
     { text = "Datetime",                                                    cmd = "Datetime" },
+    { text = "Datetime MM-DD-YYYY",                                         cmd = "DatetimeMMDDYYYY" },
     { text = "Diagnostics",                                                 cmd = "Trouble diagnostics" },
     { text = "Fold (level 0 or reset)",                                     cmd = "setlocal foldlevel=99" },
     { text = "Fold (level 1)",                                              cmd = "setlocal foldlevel=0" },
     { text = "Fold (level 2)",                                              cmd = "setlocal foldlevel=1" },
     { text = "Fold (level 3)",                                              cmd = "setlocal foldlevel=2" },
     { text = "Fold (level 4)",                                              cmd = "setlocal foldlevel=3" },
-    { text = "Format (Biome)",                                              cmd = "FormatWithBiome" },
-    { text = "Format (Lsp)",                                                cmd = "FormatWithLsp" },
-    { text = "Format (Prettier)",                                           cmd = "FormatWithPrettier" },
-    { text = "Format (default)",                                            cmd = "Format" },
+    -- { text = "Format (Biome)",                                              cmd = "FormatWithBiome" },
+    -- { text = "Format (Lsp)",                                                cmd = "FormatWithLsp" },
+    -- { text = "Format (Prettier)",                                           cmd = "FormatWithPrettier" },
+    -- { text = "Format (default)",                                            cmd = "Format" },
     { text = "Git (Fugitive)",                                              cmd = "Git" },
     { text = "Git (Neogit)",                                                cmd = "Neogit" },
     { text = "Help",                                                        cmd = "silent lua Snacks.picker.help()" },
@@ -42,6 +56,7 @@ local command_palette_items = function()
     { text = "Keymaps",                                                     cmd = "silent lua Snacks.picker.keymaps()" },
     { text = "Deps Update",                                                 cmd = "DepsUpdate" },
     { text = "Lazy",                                                        cmd = "Lazy" },
+    { text = "Deps Update",                                                 cmd = "DepsUpdate" },
     { text = "Mason",                                                       cmd = "Mason" },
     { text = "Notifications",                                               cmd = "silent lua Snacks.notifier.show_history()" },
     { text = "Remove All Marks",                                            cmd = "delm! | delm A-Z0-9" },
@@ -54,7 +69,7 @@ local command_palette_items = function()
     { text = "Hide Line Numbers",                                           cmd = "HideLineNumbers" },
     { text = "Symbols",                                                     cmd = "silent lua Snacks.picker.lsp_symbols()" },
     { text = Toggle("Auto Pairs", _G.enable_auto_pair),                     cmd = "ToggleAutoPairs" },
-    { text = Toggle("Color Picker", _G.enable_color_picker),                cmd = "ColorPickerToggle" },
+    { text = Toggle("Color Picker", color_picker_enabled()),                cmd = "ColorPickerToggle" },
     { text = Toggle("Completion", _G.enable_autocompletion),                cmd = "ToggleCompletion" },
     { text = Toggle("Context", _G.show_treesitter_context),                 cmd = "ToggleTreesitterContext" },
     { text = Toggle("Cursor Line", _G.show_cursorline),                     cmd = "ToggleCursorLine" },
@@ -246,7 +261,6 @@ M.setup = function()
         { key = "f", padding = 1, desc = "Find File",    action = ":lua Snacks.picker.files()" },
         { key = "e", padding = 1, desc = "Recent Files", action = ":lua Snacks.picker.recent()" },
         { key = "d", padding = 1, desc = "Deps Update",  action = ":DepsUpdate" },
-        { key = "l", padding = 1, desc = "Lazy",         action = ":Lazy" },
         { key = "m", padding = 1, desc = "Mason",        action = ":Mason" },
         { key = "q", padding = 1, desc = "Quit",         action = ":qa!" },
       },

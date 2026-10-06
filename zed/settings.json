@@ -1,5 +1,21 @@
 {
-  "icon_theme": "Zed (Default)",
+  "diagnostics": {
+    "lsp_pull_diagnostics": {
+      "enabled": true
+    },
+    "inline": {
+      "enabled": false
+    },
+    "include_warnings": true
+  },
+  "use_auto_surround": false,
+  "use_autoclose": false,
+  "always_treat_brackets_as_autoclosed": false,
+  "icon_theme": {
+    "mode": "light",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
   "cli_default_open_behavior": "existing_window",
   "collaboration_panel": {
     "dock": "left",
@@ -19,12 +35,12 @@
     },
     "indent_size": 14.0,
   },
-  "disable_ai": true,
+  "disable_ai": false,
   "format_on_save": "off",
   "theme": {
-    "mode": "system",
+    "mode": "light",
     "light": "One Light",
-    "dark": "One Dark",
+    "dark": "Catppuccin Frappé",
   },
   "markdown_preview_font_family": "Arial",
   "buffer_font_size": 16.0,
@@ -49,7 +65,7 @@
     "quick_actions": false,
   },
   "tab_bar": {
-    "show": false,
+    "show": true,
   },
   "preview_tabs": {
     "enabled": false,
@@ -74,7 +90,7 @@
     "show": "always",
   },
   "status_bar": {
-    "experimental.show": false,
+    "experimental.show": true,
   },
   "vertical_scroll_margin": 0,
 }

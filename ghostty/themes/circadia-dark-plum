@@ -1,0 +1,24 @@
+# Circadia — Dark Modern (Plum Noir)
+palette = 0=#140e12
+palette = 1=#daa97a
+palette = 2=#96b77b
+palette = 3=#d49969
+palette = 4=#75acd2
+palette = 5=#b695cf
+palette = 6=#d49969
+palette = 7=#d8c8d2
+palette = 8=#9a8b96
+palette = 9=#da7ea0
+palette = 10=#96b77b
+palette = 11=#f5b8d0
+palette = 12=#75acd2
+palette = 13=#d38da4
+palette = 14=#75acd2
+palette = 15=#d8c8d2
+
+background = #140e12
+foreground = #d8c8d2
+cursor-color = #cf8aa4
+cursor-text = #140e12
+selection-background = #261e23
+selection-foreground = #d8c8d2

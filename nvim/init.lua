@@ -22,8 +22,8 @@ _G.show_illuminate = false
 _G.show_indent_lines = false
 _G.show_inlay_hints = false
 _G.show_invisible_chars = false
-_G.show_line_numbers = false
-_G.show_relative_line_numbers = false
+_G.show_line_numbers = true
+_G.show_relative_line_numbers = true
 _G.show_scrollbar = true
 _G.show_statusline = false
 _G.show_treesitter_context = false
@@ -485,8 +485,8 @@ require("lazy").setup({
       branch = "1.0",
       keys = {
         { "<C-n>", mode = { "n", "v" } },
-        { "I", mode = "v" },
-        { "A", mode = "v" },
+        { "I",     mode = "v" },
+        { "A",     mode = "v" },
       },
       config = plugin_config("multicursor"),
     },
@@ -729,6 +729,11 @@ end, {})
 
 vim.api.nvim_create_user_command("Datetime", function()
   local datetime = os.date("%A, %B, %d, %Y %I:%M%p")
+  vim.api.nvim_put({ datetime }, "c", true, true)
+end, {})
+
+vim.api.nvim_create_user_command("DatetimeMMDDYYYY", function()
+  local datetime = os.date("%m-%d-%Y")
   vim.api.nvim_put({ datetime }, "c", true, true)
 end, {})
 

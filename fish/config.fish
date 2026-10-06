@@ -37,20 +37,20 @@ bind Y fish_clipboard_copy
 bind p fish_clipboard_paste
 
 # c && c++
-set -gx CPATH "/opt/homebrew/include"
-set -gx LIBRARY_PATH "/opt/homebrew/lib"
-set -gx PATH "/usr/local/include" $PATH;
+# set -gx CPATH "/opt/homebrew/include"
+# set -gx LIBRARY_PATH "/opt/homebrew/lib"
+# set -gx PATH "/usr/local/include" $PATH;
 
 # libomp
 set -gx LIBOMP_PREFIX "/opt/homebrew/opt/libomp"
 
 # vulkan
-set -gx VK_ICD_FILENAMES "/opt/homebrew/etc/vulkan/icd.d/MoltenVK_icd.json"
-set -gx VK_LAYER_PATH "/opt/homebrew/opt/vulkan-validationlayers/share/vulkan/explicit_layer.d"
+# set -gx VK_ICD_FILENAMES "/opt/homebrew/etc/vulkan/icd.d/MoltenVK_icd.json"
+# set -gx VK_LAYER_PATH "/opt/homebrew/opt/vulkan-validationlayers/share/vulkan/explicit_layer.d"
 
 # llvm
-set -gx LDFLAGS "-L/opt/homebrew/opt/llvm@17/lib"
-set -gx CPPFLAGS "-I/opt/homebrew/opt/llvm@17/include"
+# set -gx LDFLAGS "-L/opt/homebrew/opt/llvm@17/lib"
+# set -gx CPPFLAGS "-I/opt/homebrew/opt/llvm@17/include"
 
 # fzf @see: https://github.com/tinted-theming/tinted-fzf
 source $HOME/.config/fish/themes/base16-solarized-light.fish

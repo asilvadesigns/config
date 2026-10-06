@@ -1,6 +1,34 @@
 local M = {}
 
 M.light = {
+  circadia_light_parchment = {
+    base = "#f7f2e6", -- bg_canvas
+    mantle = "#e4ddce", -- bg_surface
+    crust = "#d1cab8", -- bg_element
+    text = "#5b6265", -- text_primary / variable
+    subtext1 = "#677179", -- text_muted
+    subtext0 = "#747d82", -- text_faint
+    overlay2 = "#8d877c", -- comment
+    overlay1 = "#8f9596", -- text_faint
+    overlay0 = "#9ba0a0", -- text_muted; borders
+    surface2 = "#a7aba9", -- text_muted; line numbers
+    surface1 = "#bab5a6", -- bg_element
+    surface0 = "#c5c1b6", -- bg_surface
+    blue = "#5684c5", -- accent
+    lavender = "#8262b8", -- property
+    sapphire = "#5a8f8f", -- number
+    sky = "#4885ca", -- h6
+    teal = "#5a8f8f", -- number
+    green = "#3c835b", -- string
+    yellow = "#ad7b51", -- type
+    peach = "#965523", -- type
+    maroon = "#cf2727", -- Circadia red
+    red = "#ca2728", -- destructive red
+    mauve = "#8262b8", -- property
+    pink = "#995394", -- function
+    flamingo = "#c12829", -- Circadia red
+    rosewater = "#cf2727", -- Circadia red
+  },
   dead = {
     base = "#fdf6e3",
     mantle = "#e8e2cd",
@@ -228,6 +256,90 @@ M.light = {
 }
 
 M.dark = {
+  circadia_dark_ember = {
+    base = "#17130f", -- bg_canvas
+    mantle = "#1e1a15", -- bg_surface
+    crust = "#29241e", -- bg_element
+    text = "#c9c0b1", -- text_primary / variable
+    subtext1 = "#aba195", -- text_muted
+    subtext0 = "#91887d", -- text_faint
+    overlay2 = "#a69c91", -- comment
+    overlay1 = "#91887d", -- text_faint
+    overlay0 = "#3b342b", -- border
+    surface2 = "#3b342b", -- border
+    surface1 = "#29241e", -- bg_element
+    surface0 = "#1e1a15", -- bg_surface
+    blue = "#b991db", -- function
+    lavender = "#de88a6", -- property
+    sapphire = "#e89a49", -- accent
+    sky = "#66abc6", -- keyword / operator
+    teal = "#66abc6", -- tag
+    green = "#8cbb62", -- string
+    yellow = "#d9a86e", -- type
+    peach = "#d99148", -- number
+    maroon = "#c9c0b1", -- variable / parameter
+    red = "#e06c75", -- destructive / error
+    mauve = "#66abc6", -- keyword
+    pink = "#e89a49", -- accent / special
+    flamingo = "#c9c0b1", -- variable
+    rosewater = "#f8c88f", -- h1 / note
+  },
+  circadia_dark_plum = {
+    base = "#140e12", -- bg_canvas
+    mantle = "#1b1419", -- bg_surface
+    crust = "#261e23", -- bg_element
+    text = "#d8c8d2", -- text_primary / variable
+    subtext1 = "#b4a3af", -- text_muted
+    subtext0 = "#9a8b96", -- text_faint
+    overlay2 = "#a5999f", -- comment
+    overlay1 = "#9a8b96", -- text_faint
+    overlay0 = "#3d3039", -- border
+    surface2 = "#3d3039", -- border
+    surface1 = "#261e23", -- bg_element
+    surface0 = "#1b1419", -- bg_surface
+    blue = "#b695cf", -- function
+    lavender = "#d38da4", -- property
+    sapphire = "#cf8aa4", -- accent
+    sky = "#75acd2", -- keyword / operator
+    teal = "#75acd2", -- tag
+    green = "#96b77b", -- string
+    yellow = "#daa97a", -- type
+    peach = "#d49969", -- number
+    maroon = "#d8c8d2", -- variable / parameter
+    red = "#e06c75", -- destructive / error
+    mauve = "#75acd2", -- keyword
+    pink = "#cf8aa4", -- accent / special
+    flamingo = "#d8c8d2", -- variable
+    rosewater = "#fabcd8", -- h1 / note
+  },
+  circadia_dark_forest = {
+    base = "#131714", -- bg_canvas
+    mantle = "#1a1e1b", -- bg_surface
+    crust = "#242a25", -- bg_element
+    text = "#c4ccc5", -- text_primary / variable
+    subtext1 = "#9fa9a1", -- text_muted
+    subtext0 = "#838d85", -- text_faint
+    overlay2 = "#909890", -- comment
+    overlay1 = "#838d85", -- text_faint
+    overlay0 = "#353c36", -- border
+    surface2 = "#353c36", -- border
+    surface1 = "#242a25", -- bg_element
+    surface0 = "#1a1e1b", -- bg_surface
+    blue = "#b29ace", -- function
+    lavender = "#d092a9", -- property
+    sapphire = "#83b384", -- accent
+    sky = "#6cb0c5", -- keyword / operator
+    teal = "#6cb0c5", -- tag
+    green = "#92b87e", -- string
+    yellow = "#d1aa73", -- type
+    peach = "#d19b66", -- number
+    maroon = "#c4ccc5", -- variable / parameter
+    red = "#e06c75", -- destructive / error
+    mauve = "#6cb0c5", -- keyword
+    pink = "#83b384", -- accent / special
+    flamingo = "#c4ccc5", -- variable
+    rosewater = "#b8e2c4", -- h1 / note
+  },
   dead = {
     base = "#002b36", -- Editor Background
     mantle = "#0a3440", -- Slightly brighter background
@@ -399,12 +511,3 @@ M.dark = {
 }
 
 return M
--- text
--- subtext1
--- subtext0
--- overlay2
--- overlay1
--- overlay0
--- surface2
--- surface1
--- surface0

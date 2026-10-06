@@ -1,8 +1,13 @@
 # THEMEs: light
-theme = "iTerm2 Solarized Light"
+# theme = "circadia-light"
+# theme = "iTerm2 Solarized Light"
+theme = "One Half Light"
 
 # THEMEs: dark
 # theme = "Catppuccin Frappe"
+# theme = "circadia-dark-ember"
+# theme = "circadia-dark-forest"
+# theme = "circadia-dark-plum"
 
 # Font
 # font-family = "Iosevka Nerd Font Mono"

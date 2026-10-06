@@ -1,0 +1,7 @@
+2026-10-06T11:13:24.836856Z  INFO herdr::logging: herdr starting event="app.startup" subsystem="client" outcome="started" pid=78617
+2026-10-06T11:13:24.836909Z  INFO herdr::client: connecting to server path=/Users/albertos/.config/herdr/herdr-client.sock
+2026-10-06T11:13:24.903233Z  INFO herdr::client::handshake: endpoint handshake succeeded generation=1 server_version=0.9.3
+2026-10-06T11:13:40.591596Z  WARN herdr::raw_input: flushing lone escape after input timeout; if this follows an alt chord or focus switch it may reach the pane as plain esc bytes=[27]
+2026-10-06T11:13:40.592031Z  WARN herdr::raw_input: flushing lone escape after input timeout; if this follows an alt chord or focus switch it may reach the pane as plain esc bytes=[27]
+2026-10-06T11:13:43.286340Z  WARN herdr::raw_input: flushing lone escape after input timeout; if this follows an alt chord or focus switch it may reach the pane as plain esc bytes=[27]
+2026-10-06T11:13:43.286548Z  WARN herdr::raw_input: flushing lone escape after input timeout; if this follows an alt chord or focus switch it may reach the pane as plain esc bytes=[27]

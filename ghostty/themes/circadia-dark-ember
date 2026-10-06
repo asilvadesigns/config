@@ -1,0 +1,24 @@
+# Circadia — Dark Classic (Warm Ember & Espresso)
+palette = 0=#17130f
+palette = 1=#d9a86e
+palette = 2=#8cbb62
+palette = 3=#d99148
+palette = 4=#66abc6
+palette = 5=#b991db
+palette = 6=#d99148
+palette = 7=#c9c0b1
+palette = 8=#91887d
+palette = 9=#ea9d49
+palette = 10=#8cbb62
+palette = 11=#f8c88f
+palette = 12=#66abc6
+palette = 13=#de88a6
+palette = 14=#66abc6
+palette = 15=#c9c0b1
+
+background = #17130f
+foreground = #c9c0b1
+cursor-color = #e89a49
+cursor-text = #17130f
+selection-background = #29241e
+selection-foreground = #c9c0b1

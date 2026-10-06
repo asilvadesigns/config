@@ -1,0 +1,24 @@
+# Circadia — Warm Parchment
+palette = 0=#d1cab8
+palette = 1=#965523
+palette = 2=#3c835b
+palette = 3=#5a8f8f
+palette = 4=#5684c5
+palette = 5=#995394
+palette = 6=#5a8f8f
+palette = 7=#5b6265
+palette = 8=#747d82
+palette = 9=#5586b4
+palette = 10=#3c835b
+palette = 11=#5a7592
+palette = 12=#5684c5
+palette = 13=#8262b8
+palette = 14=#5684c5
+palette = 15=#5b6265
+
+background = #f7f2e6
+foreground = #5b6265
+cursor-color = #5684c5
+cursor-text = #f7f2e6
+selection-background = #d1cab8
+selection-foreground = #5b6265

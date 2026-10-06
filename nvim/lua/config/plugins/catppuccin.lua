@@ -110,18 +110,26 @@ end
 local overrides = function()
   if (_G.enable_dark_mode) then
     return {
-      -- catppuccin
+      -- THEME: circadia
+      -- latte = require("config.colors").dark.circadia_dark_forest,
+      -- frappe = require("config.colors").dark.circadia_dark_forest,
+      --
+      -- THEME: catppuccin
       latte = require("catppuccin.palettes.frappe"),
       frappe = require("catppuccin.palettes.frappe"),
-      -- solarized
-      -- latte = require("config.colors").light.solarized_normal,
-      -- frappe = require("config.colors").light.solarized_normal,
     }
   end
 
   return {
-    latte = require("config.colors").light.dead,
-    frappe = require("config.colors").light.dead,
+    -- THEME: circadia
+    -- latte = require("config.colors").light.circadia_light_parchment,
+    -- frappe = require("config.colors").light.circadia_light_parchment,
+    -- THEME: one-light
+    latte = require("config.colors").light.one,
+    frappe = require("config.colors").light.one,
+    -- THEME:
+    -- latte = require("config.colors").light.dead,
+    -- frappe = require("config.colors").light.dead,
   }
 end
 
