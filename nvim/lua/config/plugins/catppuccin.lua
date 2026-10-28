@@ -1,4 +1,4 @@
----@diagnostic disable: missing-fields
+--- @diagnostic disable: missing-fields
 
 local M = {}
 
@@ -125,11 +125,11 @@ local overrides = function()
     -- latte = require("config.colors").light.circadia_light_parchment,
     -- frappe = require("config.colors").light.circadia_light_parchment,
     -- THEME: one-light
-    latte = require("config.colors").light.one,
-    frappe = require("config.colors").light.one,
+    -- latte = require("config.colors").light.one,
+    -- frappe = require("config.colors").light.one,
     -- THEME:
-    -- latte = require("config.colors").light.dead,
-    -- frappe = require("config.colors").light.dead,
+    latte = require("config.colors").light.dead,
+    frappe = require("config.colors").light.dead,
   }
 end
 
@@ -161,22 +161,56 @@ M.setup = function()
         }
       end,
       frappe = function(c)
-        local emphasis = { fg = c.text, style = {}, bold = false }
+        local emphasis = { fg = c.mauve, style = {}, bold = false }
         local mono = { fg = c.text, style = {} }
         local colors = {}
 
         -- Monochrome groups (all use fg = c.text)
         local mono_groups = {
-          "@constant", "@constant.builtin", "@constructor", "@constructor.typescript",
-          "@field", "@function", "@function.builtin",
-          "@keyword.export", "@keyword.function", "@keyword.operator",
-          "@keyword.jsdoc", "@module", "@number", "@operator",
-          "@property", "@property.class.css", "@property.css", "@punctuation",
-          "@string", "@type", "@type.builtin", "@type.css",
-          "@variable", "@variable.builtin", "@variable.member", "@variable.parameter",
-          "Boolean", "Constant", "Function", "Identifier", "Include", "Keyword",
-          "Label", "Number", "Operator", "PreProc", "Special", "Statement",
-          "StorageClass", "String", "Structure", "Title", "Todo", "Type",
+          "@constant",
+          "@constant.builtin",
+          "@constructor",
+          "@constructor.typescript",
+          "@field",
+          -- "@function",
+          "@function.builtin",
+          "@keyword.export",
+          "@keyword.function",
+          "@keyword.jsdoc",
+          "@keyword.operator",
+          "@module",
+          "@number",
+          "@operator",
+          "@property",
+          "@property.class.css",
+          "@property.css",
+          "@punctuation",
+          "@string",
+          "@type",
+          "@type.builtin",
+          "@type.css",
+          "@variable",
+          "@variable.builtin",
+          "@variable.member",
+          "@variable.parameter",
+          "Boolean",
+          "Constant",
+          "Function",
+          "Identifier",
+          "Include",
+          "Keyword",
+          "Label",
+          "Number",
+          "Operator",
+          "PreProc",
+          "Special",
+          "Statement",
+          "StorageClass",
+          "String",
+          "Structure",
+          "Title",
+          "Todo",
+          "Type",
         }
         for _, group in ipairs(mono_groups) do
           colors[group] = mono
@@ -184,10 +218,12 @@ M.setup = function()
 
         -- Groups with different values
         colors["@comment"] = { fg = c.yellow, style = {} }
-        colors["Comment"] = { fg = c.yellow, style = {} }
-        colors["@nospell.jsdoc"] = { fg = c.yellow, style = {} }
+        colors["@function"] = { fg = c.blue, style = {} } 
         colors["@keyword"] = emphasis
         colors["@keyword.return"] = emphasis
+        colors["@nospell.jsdoc"] = { fg = c.yellow, style = {} }
+        colors["@string"] = { fg = c.green, style = {} }
+        colors["Comment"] = { fg = c.yellow, style = {} }
         colors["Conditional"] = emphasis
         colors["Exception"] = emphasis
         colors["Repeat"] = emphasis

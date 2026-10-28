@@ -4,60 +4,66 @@ local M = {}
 M.setup = function()
   --- TODO: will need to update to handle color changes...
   local colors = require("catppuccin.palettes").get_palette("frappe")
+  local scrollbar = require("scrollbar")
 
-  require("scrollbar").setup({
-    show = _G.show_scrollbar,
-    show_in_active_only = false,
+  scrollbar.setup({
     set_highlights = true,
-    handle = {
-      color = colors.surface1,
-      blend = 0,
-    },
     marks = {
       Cursor = {
         text = "—",
         priority = 0,
-        gui = nil,
-        color = colors.sky,
-        cterm = nil,
-        color_nr = nil, -- cterm
-        highlight = "Normal",
+        highlight = { fg = colors.sky },
       },
-      Search = { color = colors.green },
-      Error = { color = colors.red },
-      Warn = { color = colors.yellow },
-      Info = { color = colors.blue },
-      Hint = { color = colors.teal },
-      Misc = { color = colors.mauve },
+      Search = { highlight = { fg = colors.green } },
+      Error = { highlight = { fg = colors.red } },
+      Warn = { highlight = { fg = colors.yellow } },
+      Info = { highlight = { fg = colors.blue } },
+      Hint = { highlight = { fg = colors.teal } },
+      Misc = { highlight = { fg = colors.mauve } },
     },
-    handlers = {
+    exclude = {
+      filetypes = {
+        "DressingInput",
+        "NvimTree",
+        "TelescopePrompt",
+        "cmp_docs",
+        "cmp_menu",
+        "dropbar_menu",
+        "dropbar_menu_fzf",
+        "noice",
+        "prompt",
+      },
+    },
+    providers = {
       cursor = true,
       diagnostic = true,
-      gitsigns = false,
-      handle = true,
       search = true,
+      marks = false,
+      gitsigns = false,
       ale = false,
     },
-    excluded_filetypes = {
-      "DressingInput",
-      "NvimTree",
-      "TelescopePrompt",
-      "cmp_docs",
-      "cmp_menu",
-      "dropbar_menu",
-      "dropbar_menu_fzf",
-      "noice",
-      "prompt",
+    scrollbar = {
+      show = _G.show_scrollbar,
+      visibility = "all",
+      -- v1 drew the thumb and marks without a colored track behind them.
+      layout = { columns = { { "thumb", "marks" } } },
+      thumb = {
+        highlight = { bg = colors.surface1 },
+        blend = 0,
+      },
     },
   })
 
   vim.api.nvim_create_user_command("ToggleScrollbar", function()
     _G.show_scrollbar = not _G.show_scrollbar
-    require("scrollbar.config").set({ show = _G.show_scrollbar })
-    require("scrollbar").render()
+    if _G.show_scrollbar then
+      scrollbar.show()
+    else
+      scrollbar.hide()
+    end
   end, {})
 
-  require("scrollbar.handlers.search").setup({
+  local search_opts = {
     override_lens = function(render, posList, nearest, idx, relIdx)
       local sfw = vim.v.searchforward == 1
       local indicator, text, chunks
@@ -86,7 +92,10 @@ M.setup = function()
 
       render.setVirt(0, lnum - 1, col - 1, chunks, nearest)
     end
-  })
+  }
+
+  -- Scrollbar search marks are native; hlslens only renders the lenses.
+  require("hlslens").setup(vim.tbl_extend("force", search_opts, { calm_down = false }))
 end
 
 return M

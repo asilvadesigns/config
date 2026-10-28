@@ -311,6 +311,7 @@ require("lazy").setup({
     },
     {
       "petertriho/nvim-scrollbar",
+      branch = "refactor/v2",
       enabled = true,
       cmd = "ToggleScrollbar",
       event = "VeryLazy",
