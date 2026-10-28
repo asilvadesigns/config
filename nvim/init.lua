@@ -273,6 +273,7 @@ require("lazy").setup({
     },
     {
       "rmagatti/auto-session",
+      enabled = false,
       cmd = "SessionRestore",
       config = plugin_config("auto-session"),
     },
@@ -379,6 +380,7 @@ require("lazy").setup({
     },
     {
       "stevearc/oil.nvim",
+      lazy = false,
       keys = { { "<leader>x", ":Oil<CR>" }, desc = "Show Oil" },
       config = plugin_config("oil"),
     },
@@ -470,7 +472,9 @@ require("lazy").setup({
       config = plugin_config("gitsigns"),
     },
     {
-      "mrjones2014/smart-splits.nvim",
+      "smart-splits-nvim/smart-splits.nvim",
+      lazy = false,
+      dependencies = { "smart-splits-nvim/backend-tmux" },
       keys = {
         -- stylua: ignore start
         { "<C-h>", function() require('smart-splits').move_cursor_left() end,  desc = "Move cursor left" },
@@ -786,7 +790,6 @@ local excluded_filetypes = {
   ["NvimTree"] = true,
   ["grug-far"] = true,
   ["no-neck-pain"] = true,
-  ["snacks_dashboard"] = true,
   ["spectre_panel"] = true,
   ["toggleterm"] = true,
 }
@@ -842,7 +845,6 @@ local is_affected_by_line_numbers = {
   ["no-neck-pain"] = true,
   ["oil"] = false,
   ["qf"] = true,
-  ["snacks_dashboard"] = true,
   ["spectre_panel"] = true,
   ["toggleterm"] = true,
 }

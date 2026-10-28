@@ -34,7 +34,6 @@ local excluded_filetypes = {
   ["no-neck-pain"] = true,
   -- ["oil"] = true,
   -- ["qf"] = true,
-  ["snacks_dashboard"] = true,
   ["spectre_panel"] = true,
   ["toggleterm"] = true,
 }

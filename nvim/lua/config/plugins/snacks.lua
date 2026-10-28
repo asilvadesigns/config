@@ -242,29 +242,7 @@ M.setup = function()
         end)
       end,
     },
-    dashboard = {
-      enabled = true,
-      sections = {
-        {
-          key = "s",
-          padding = 1,
-          desc = "Session Restore",
-          action = function()
-            local session_found = require("auto-session").restore_session(vim.fn.getcwd(), { show_message = false })
-
-            if not session_found then
-              Snacks.picker.files()
-            end
-          end,
-        },
-        { key = "a", padding = 1, desc = "Actions",      action = ":Actions" },
-        { key = "f", padding = 1, desc = "Find File",    action = ":lua Snacks.picker.files()" },
-        { key = "e", padding = 1, desc = "Recent Files", action = ":lua Snacks.picker.recent()" },
-        { key = "d", padding = 1, desc = "Deps Update",  action = ":DepsUpdate" },
-        { key = "m", padding = 1, desc = "Mason",        action = ":Mason" },
-        { key = "q", padding = 1, desc = "Quit",         action = ":qa!" },
-      },
-    },
+    dashboard = { enabled = false },
     notifier = {
       enabled = true,
       style = "compact",

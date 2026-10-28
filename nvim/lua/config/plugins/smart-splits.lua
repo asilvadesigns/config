@@ -3,7 +3,9 @@ local M = {}
 M.setup = function()
   local plugin = require("smart-splits")
 
-  plugin.setup()
+  plugin.setup({
+    mux = { backend = "smart-splits-backend-tmux" },
+  })
 
   -- Resize
   vim.keymap.set("n", "<S-Down>", function()

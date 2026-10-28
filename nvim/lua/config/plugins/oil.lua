@@ -44,6 +44,27 @@ M.setup = function()
     },
   })
 
+  local stdin = false
+  local startup_group = vim.api.nvim_create_augroup("OilStartup", { clear = true })
+  vim.api.nvim_create_autocmd("StdinReadPre", {
+    group = startup_group,
+    once = true,
+    callback = function()
+      stdin = true
+    end,
+  })
+  vim.api.nvim_create_autocmd("VimEnter", {
+    group = startup_group,
+    once = true,
+    nested = true,
+    callback = function()
+      if not stdin and vim.fn.argc() == 0 and vim.api.nvim_buf_get_name(0) == ""
+          and vim.bo.buftype == "" and not vim.bo.modified then
+        plugin.open()
+      end
+    end,
+  })
+
   -- vim.keymap.set("n", "<leader>x", ":Oil<CR>", { desc = "Show Oil" })
 
   -- vim.api.nvim_create_autocmd("FileType", {
