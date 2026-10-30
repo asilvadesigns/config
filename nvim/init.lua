@@ -232,6 +232,22 @@ local function plugin_config(name)
   end
 end
 
+-- Oil also fires buffer-read events. Load editing tools only for file buffers.
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile", "FileType" }, {
+  group = vim.api.nvim_create_augroup("FileBufferPlugins", { clear = true }),
+  nested = true,
+  callback = function(event)
+    local name = vim.api.nvim_buf_get_name(event.buf)
+    if vim.bo[event.buf].buftype ~= "" or name == "" or name:match("^%w[%w+.-]*://") then
+      return
+    end
+    vim.api.nvim_buf_call(event.buf, function()
+      vim.api.nvim_exec_autocmds("User", { pattern = "FileBuffer", modeline = false })
+    end)
+    return true
+  end,
+})
+
 require("lazy").setup({
   spec = {
     {
@@ -315,8 +331,7 @@ require("lazy").setup({
       branch = "refactor/v2",
       enabled = true,
       cmd = "ToggleScrollbar",
-      event = "VeryLazy",
-      dependencies = { "kevinhwang91/nvim-hlslens" },
+      event = "User FileBuffer",
       config = plugin_config("scrollbar"),
     },
     {
@@ -402,7 +417,7 @@ require("lazy").setup({
     },
     {
       "neovim/nvim-lspconfig",
-      event = { "BufReadPre", "BufNewFile" },
+      event = "User FileBuffer",
       dependencies = { "b0o/schemastore.nvim" },
       config = plugin_config("lsp"),
     },
@@ -541,14 +556,14 @@ require("lazy").setup({
       -- NOTE: you may need to rm -rf ~/.local/share/nvim/site/parser/
       "nvim-treesitter/nvim-treesitter",
       enabled = true,
-      event = { "BufReadPost", "BufNewFile" },
+      event = "User FileBuffer",
       branch = "main",
       build = ":TSUpdate",
       config = plugin_config("treesitter"),
     },
     {
       "kevinhwang91/nvim-ufo",
-      event = "VeryLazy",
+      event = "User FileBuffer",
       dependencies = { "kevinhwang91/promise-async" },
       config = plugin_config("ufo"),
     },
