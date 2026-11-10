@@ -23,3 +23,58 @@
 2026-10-06T11:13:54.211224Z  INFO herdr::pane: pane session terminated pane=2 pid=79345 signal=Hangup
 2026-10-06T11:13:54.214177Z  WARN herdr::app::actions: PaneDied for unknown pane pane=2
 2026-10-06T11:13:59.220311Z  INFO herdr::logging: session saved event="persist.save" subsystem="persist" outcome="ok" path=/Users/albertos/.config/herdr/session.json workspaces=1
+2026-10-06T11:14:57.835110Z  INFO herdr::server::headless: client detached client_id=2
+2026-10-06T11:15:02.622568Z  INFO herdr::server::headless::lifecycle: server shutdown initiated
+2026-10-06T11:15:02.673471Z  INFO herdr::server::headless::lifecycle: completing server shutdown
+2026-10-06T11:15:02.675425Z  INFO herdr::logging: session saved event="persist.save" subsystem="persist" outcome="ok" path=/Users/albertos/.config/herdr/session.json workspaces=1
+2026-10-06T11:15:02.675457Z  INFO herdr::server::headless: headless server exiting
+2026-10-06T11:15:02.677339Z  INFO herdr::logging: pane child exited event="pane.exit" subsystem="pane" outcome="completed" pane_id=1 status="ExitStatus { code: 1, signal: Some(\"Hangup: 1\") }"
+2026-10-06T11:15:02.699543Z  INFO herdr::pane: pane session terminated pane=1 pid=78672 signal=Hangup
+2026-10-06T11:15:02.700609Z  INFO herdr::logging: herdr exiting event="app.shutdown" subsystem="server" outcome="completed" pid=78631
+2026-10-06T11:15:03.893628Z  INFO herdr::server::headless::bootstrap: server using persistent user service context
+2026-10-06T11:15:03.893669Z  INFO herdr::platform::macos: raised server file descriptor soft limit previous=256 target=8192
+2026-10-06T11:15:03.894453Z  INFO herdr::api::server: api server listening path=/Users/albertos/.config/herdr/herdr.sock
+2026-10-06T11:15:03.902091Z  INFO herdr::logging: spawning pane terminal event="pane.spawn.start" subsystem="pane" outcome="started" pane_id=1 rows=24 cols=80 scrollback_limit_bytes=10000000
+2026-10-06T11:15:03.904895Z  INFO herdr::logging: pane child spawned event="pane.spawned" subsystem="pane" outcome="ok" pane_id=1 pid=80371
+2026-10-06T11:15:03.906276Z  INFO herdr::logging: session restore evaluated event="persist.restore" subsystem="persist" outcome="ok" workspaces=1
+2026-10-06T11:15:03.906296Z  INFO herdr::app: using pane scrollback configuration pane_scrollback_limit_bytes=10000000
+2026-10-06T11:15:03.956726Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-10-06T11:15:03.960685Z  INFO herdr::server::headless::bootstrap: restored session already has workspaces; ignoring startup cwd cwd=/Users/albertos/dev/libddb-image-panel-zoom-02
+2026-10-06T11:15:03.961038Z  INFO herdr::server::headless: client protocol socket listening path=/Users/albertos/.config/herdr/herdr-client.sock
+2026-10-06T11:15:03.961067Z  INFO herdr::server::headless::bootstrap: herdr server started api_socket=/Users/albertos/.config/herdr/herdr.sock client_socket=/Users/albertos/.config/herdr/herdr-client.sock
+2026-10-06T11:15:03.961147Z  INFO herdr::logging: herdr starting event="app.startup" subsystem="server" outcome="started" pid=80369
+2026-10-06T11:15:04.025747Z  INFO herdr::server::headless: client connected client_id=2 cols=173 rows=51 cell_width_px=15 cell_height_px=35 surface_active=true render_encoding=SemanticFrame
+2026-10-06T11:15:34.445789Z  INFO herdr::server::headless::lifecycle: server shutdown initiated
+2026-10-06T11:15:34.498699Z  INFO herdr::server::headless::lifecycle: completing server shutdown
+2026-10-06T11:15:34.551462Z  INFO herdr::logging: session saved event="persist.save" subsystem="persist" outcome="ok" path=/Users/albertos/.config/herdr/session.json workspaces=1
+2026-10-06T11:15:34.551485Z  INFO herdr::server::headless: headless server exiting
+2026-10-06T11:15:34.552599Z  INFO herdr::logging: pane child exited event="pane.exit" subsystem="pane" outcome="completed" pane_id=1 status="ExitStatus { code: 1, signal: Some(\"Hangup: 1\") }"
+2026-10-06T11:15:34.577039Z  INFO herdr::pane: pane session terminated pane=1 pid=80371 signal=Hangup
+2026-10-06T11:15:34.577536Z  INFO herdr::logging: herdr exiting event="app.shutdown" subsystem="server" outcome="completed" pid=80369
+2026-10-06T11:16:02.589093Z  INFO herdr::server::headless::bootstrap: server using persistent user service context
+2026-10-06T11:16:02.589127Z  INFO herdr::platform::macos: raised server file descriptor soft limit previous=256 target=8192
+2026-10-06T11:16:02.589584Z  INFO herdr::api::server: api server listening path=/Users/albertos/.config/herdr/herdr.sock
+2026-10-06T11:16:02.591600Z  INFO herdr::logging: spawning pane terminal event="pane.spawn.start" subsystem="pane" outcome="started" pane_id=1 rows=24 cols=80 scrollback_limit_bytes=10000000
+2026-10-06T11:16:02.594180Z  INFO herdr::logging: pane child spawned event="pane.spawned" subsystem="pane" outcome="ok" pane_id=1 pid=81568
+2026-10-06T11:16:02.594533Z  INFO herdr::logging: session restore evaluated event="persist.restore" subsystem="persist" outcome="ok" workspaces=1
+2026-10-06T11:16:02.594545Z  INFO herdr::app: using pane scrollback configuration pane_scrollback_limit_bytes=10000000
+2026-10-06T11:16:02.629827Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-10-06T11:16:02.631737Z  INFO herdr::server::headless::bootstrap: restored session already has workspaces; ignoring startup cwd cwd=/Users/albertos
+2026-10-06T11:16:02.631974Z  INFO herdr::server::headless: client protocol socket listening path=/Users/albertos/.config/herdr/herdr-client.sock
+2026-10-06T11:16:02.632003Z  INFO herdr::server::headless::bootstrap: herdr server started api_socket=/Users/albertos/.config/herdr/herdr.sock client_socket=/Users/albertos/.config/herdr/herdr-client.sock
+2026-10-06T11:16:02.632079Z  INFO herdr::logging: herdr starting event="app.startup" subsystem="server" outcome="started" pid=81567
+2026-10-06T11:16:02.677293Z  INFO herdr::server::headless: client connected client_id=2 cols=73 rows=52 cell_width_px=15 cell_height_px=35 surface_active=true render_encoding=SemanticFrame
+2026-10-06T11:16:08.115387Z  INFO herdr::logging: spawning pane terminal event="pane.spawn.start" subsystem="pane" outcome="started" pane_id=2 rows=52 cols=173 scrollback_limit_bytes=10000000
+2026-10-06T11:16:08.118253Z  INFO herdr::logging: pane child spawned event="pane.spawned" subsystem="pane" outcome="ok" pane_id=2 pid=82167
+2026-10-06T11:16:08.118367Z  INFO herdr::logging: tab focused event="tab.focus" subsystem="tab" outcome="ok" workspace_id="w1" tab_id="w1:t1"
+2026-10-06T11:16:10.154265Z  INFO herdr::logging: pane child exited event="pane.exit" subsystem="pane" outcome="completed" pane_id=2 status="ExitStatus { code: 1, signal: Some(\"Hangup: 1\") }"
+2026-10-06T11:16:10.178382Z  INFO herdr::pane: pane session terminated pane=2 pid=82167 signal=Hangup
+2026-10-06T11:16:10.179459Z  WARN herdr::app::actions: PaneDied for unknown pane pane=2
+2026-10-06T11:16:15.181954Z  INFO herdr::logging: session saved event="persist.save" subsystem="persist" outcome="ok" path=/Users/albertos/.config/herdr/session.json workspaces=1
+2026-10-06T11:16:32.350939Z  INFO herdr::server::headless::lifecycle: server shutdown initiated
+2026-10-06T11:16:32.405512Z  INFO herdr::server::headless::lifecycle: completing server shutdown
+2026-10-06T11:16:32.457568Z  INFO herdr::logging: session saved event="persist.save" subsystem="persist" outcome="ok" path=/Users/albertos/.config/herdr/session.json workspaces=1
+2026-10-06T11:16:32.457608Z  INFO herdr::server::headless: headless server exiting
+2026-10-06T11:16:32.459540Z  INFO herdr::logging: pane child exited event="pane.exit" subsystem="pane" outcome="completed" pane_id=1 status="ExitStatus { code: 1, signal: Some(\"Hangup: 1\") }"
+2026-10-06T11:16:32.480556Z  INFO herdr::pane: pane session terminated pane=1 pid=81568 signal=Hangup
+2026-10-06T11:16:32.482081Z  INFO herdr::logging: herdr exiting event="app.shutdown" subsystem="server" outcome="completed" pid=81567

@@ -1,5 +1,48 @@
 {
-  "theme": "One Dark",
+  "diagnostics": {
+    "lsp_pull_diagnostics": {
+      "enabled": true
+    },
+    "inline": {
+      "enabled": false
+    },
+    "include_warnings": true
+  },
+  "use_auto_surround": false,
+  "use_autoclose": false,
+  "always_treat_brackets_as_autoclosed": false,
+  "icon_theme": {
+    "mode": "light",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "cli_default_open_behavior": "existing_window",
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+  "outline_panel": {
+    "dock": "left",
+    "indent_guides": {
+      "show": "always",
+    },
+    "indent_size": 14.0,
+  },
+  "disable_ai": false,
+  "format_on_save": "off",
+  "theme": {
+    "mode": "light",
+    "light": "One Light",
+    "dark": "Catppuccin Frappé",
+  },
+  "markdown_preview_font_family": "Arial",
   "buffer_font_size": 16.0,
   "ui_font_size": 14,
   "vim_mode": true,
@@ -7,7 +50,7 @@
   "buffer_font_family": "JetBrainsMono Nerd Font Mono",
   // "ui_font_family": "Iosevka Nerd Font Mono",
   // "buffer_font_family": "Iosevka Nerd Font Mono",
-  "relative_line_numbers": true,
+  "relative_line_numbers": "enabled",
   "tab_size": 2,
   "buffer_line_height": "standard",
   "indent_guides": {
@@ -18,23 +61,36 @@
     "folds": false,
   },
   "toolbar": {
-    "breadcrumbs": false,
+    "breadcrumbs": true,
     "quick_actions": false,
   },
   "tab_bar": {
     "show": false,
   },
+  "preview_tabs": {
+    "enabled": false,
+  },
   "git": {
-    "git_gutter": "hide",
+    "git_gutter": "tracked_files",
     "inline_blame": {
       "enabled": false,
     },
   },
   "project_panel": {
-    "git_status": false,
+    "dock": "left",
+    "git_status_indicator": true,
+    "indent_guides": {
+      "show": "always",
+    },
+    "indent_size": 14.0,
+    "git_status": true,
   },
   "scrollbar": {
     "git_diff": false,
+    "show": "always",
+  },
+  "status_bar": {
+    "experimental.show": true,
   },
   "vertical_scroll_margin": 0,
 }

@@ -232,7 +232,7 @@ local function plugin_config(name)
   end
 end
 
--- Oil also fires buffer-read events. Load editing tools only for file buffers.
+-- Opening a file immediately still loads its editing tools on demand.
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile", "FileType" }, {
   group = vim.api.nvim_create_augroup("FileBufferPlugins", { clear = true }),
   nested = true,
@@ -245,6 +245,32 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile", "FileType" }, {
       vim.api.nvim_exec_autocmds("User", { pattern = "FileBuffer", modeline = false })
     end)
     return true
+  end,
+})
+
+-- Use the time spent choosing a file to prepare editing tools. Wait until Oil
+-- has rendered, then yield between plugins so its listing can stay responsive.
+vim.api.nvim_create_autocmd("User", {
+  group = vim.api.nvim_create_augroup("EditingPluginWarmup", { clear = true }),
+  pattern = "OilEnter",
+  once = true,
+  callback = function()
+    local plugins = {
+      "nvim-lspconfig",
+      "nvim-treesitter",
+      "nvim-ufo",
+      "nvim-scrollbar",
+      "nvim-hlslens",
+      "blink.cmp",
+    }
+    local function preload(index)
+      if not plugins[index] then
+        return
+      end
+      require("lazy").load({ plugins = { plugins[index] } })
+      vim.defer_fn(function() preload(index + 1) end, 50)
+    end
+    vim.defer_fn(function() preload(1) end, 150)
   end,
 })
 
@@ -300,6 +326,7 @@ require("lazy").setup({
     },
     {
       "stevearc/quicker.nvim",
+      enabled = false,
       event = "FileType qf",
       config = plugin_config("quicker"),
     },
@@ -488,7 +515,7 @@ require("lazy").setup({
     },
     {
       "smart-splits-nvim/smart-splits.nvim",
-      lazy = false,
+      event = "VeryLazy",
       dependencies = { "smart-splits-nvim/backend-tmux" },
       keys = {
         -- stylua: ignore start
@@ -805,7 +832,6 @@ local excluded_filetypes = {
   ["NvimTree"] = true,
   ["grug-far"] = true,
   ["no-neck-pain"] = true,
-  ["spectre_panel"] = true,
   ["toggleterm"] = true,
 }
 
@@ -860,7 +886,6 @@ local is_affected_by_line_numbers = {
   ["no-neck-pain"] = true,
   ["oil"] = false,
   ["qf"] = true,
-  ["spectre_panel"] = true,
   ["toggleterm"] = true,
 }
 

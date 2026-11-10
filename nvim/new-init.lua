@@ -559,7 +559,6 @@ local excluded_filetypes = {
   ["grug-far"] = true,
   ["no-neck-pain"] = true,
   ["snacks_dashboard"] = true,
-  ["spectre_panel"] = true,
   ["toggleterm"] = true,
 }
 
@@ -615,7 +614,6 @@ local is_affected_by_line_numbers = {
   ["oil"] = false,
   ["qf"] = true,
   ["snacks_dashboard"] = true,
-  ["spectre_panel"] = true,
   ["toggleterm"] = true,
 }
 

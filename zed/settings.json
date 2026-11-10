@@ -1,4 +1,8 @@
 {
+  "diff_view_style": "split",
+  "markdown_preview": {
+    "font_family": "Arial"
+  },
   "diagnostics": {
     "lsp_pull_diagnostics": {
       "enabled": true
@@ -42,7 +46,6 @@
     "light": "One Light",
     "dark": "Catppuccin Frappé",
   },
-  "markdown_preview_font_family": "Arial",
   "buffer_font_size": 16.0,
   "ui_font_size": 14,
   "vim_mode": true,
@@ -65,7 +68,7 @@
     "quick_actions": false,
   },
   "tab_bar": {
-    "show": true,
+    "show": false,
   },
   "preview_tabs": {
     "enabled": false,

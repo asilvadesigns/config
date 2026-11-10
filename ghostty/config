@@ -1,7 +1,7 @@
 # THEMEs: light
 # theme = "circadia-light"
-# theme = "iTerm2 Solarized Light"
-theme = "One Half Light"
+theme = "iTerm2 Solarized Light"
+# theme = "One Half Light"
 
 # THEMEs: dark
 # theme = "Catppuccin Frappe"
