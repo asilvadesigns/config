@@ -4,7 +4,7 @@
 _G.enable_auto_pair = false
 _G.enable_autocompletion = false
 _G.enable_color_picker = true
-_G.enable_dark_mode = false
+_G.enable_dark_mode = true
 _G.enable_syntax_highlight = true
 _G.enable_line_wrap = false
 _G.enable_smooth_scroll = false
@@ -13,7 +13,7 @@ _G.grug_instance_global = "grug-instance-global"
 _G.grug_instance_local = "grug-instance-local"
 _G.hide_all = false
 _G.show_cursorline = true
-_G.show_diagnostics = false
+_G.show_diagnostics = true
 _G.show_diagnostics_text = false
 _G.show_diagnostics_underline = true
 _G.show_gitblame = false
@@ -22,12 +22,14 @@ _G.show_illuminate = false
 _G.show_indent_lines = false
 _G.show_inlay_hints = false
 _G.show_invisible_chars = false
-_G.show_line_numbers = true
-_G.show_relative_line_numbers = true
-_G.show_scrollbar = true
+_G.show_scrollbar = false
 _G.show_statusline = false
 _G.show_treesitter_context = false
 _G.show_winbar = true
+
+--- NOTE: both must be false to hide on init
+_G.show_line_numbers = false
+_G.show_relative_line_numbers = false
 
 if vim.loader then
   vim.loader.enable()
@@ -506,6 +508,67 @@ require("lazy").setup({
       cmd = "Neogit",
       dependencies = { "sindrets/diffview.nvim" },
       config = plugin_config("neogit"),
+    },
+    {
+      "CoreyKaylor/diffbandit.nvim",
+      cmd = {
+        "DiffBandit",
+        "DiffBanditBuffers",
+        "DiffBanditFolderDiff",
+        "DiffBanditGit",
+        "DiffBanditGitCurrent",
+        "DiffBanditCommitPanel",
+        "DiffBanditGitMenu",
+        "DiffBanditGitLog",
+        "DiffBanditGitCommit",
+        "DiffBanditGitCompare",
+        "DiffBanditGitCheckout",
+        "DiffBanditMerge",
+      },
+      -- Work around Enter only focusing the previous diff when previews are off.
+      config = function(_, opts)
+        require("diffbandit").setup(opts)
+
+        local panel = require("diffbandit.panel")
+        local original_focus = panel.focus_diff
+
+        panel.focus_diff = function(session)
+          local nav = session.panel
+          if nav and vim.api.nvim_get_current_win() == nav.nav_win then
+            local line = vim.api.nvim_win_get_cursor(nav.nav_win)[1]
+            local row = (nav.rows or {})[line]
+
+            if row and row.type == "file" then
+              local entry = row.entry or {}
+              local ok
+
+              if entry.kind == "unmerged" or entry.status == "U" then
+                ok = session:open_merge_file(row.index)
+              else
+                ok = session:goto_queue_file(row.index)
+              end
+
+              if not ok then
+                return
+              end
+
+              -- Opening a file can replace the session.
+              local state = require("diffbandit.state")
+              session = state.sessions[vim.api.nvim_get_current_tabpage()]
+                or session
+            end
+          end
+
+          original_focus(session)
+        end
+      end,
+      opts = {
+        git = {
+          panel = {
+            preview_on_cursor = false,
+          },
+        },
+      },
     },
     {
       "lewis6991/gitsigns.nvim",

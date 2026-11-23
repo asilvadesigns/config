@@ -1,5 +1,8 @@
 local M = {}
 
+-- To update OLS to the latest nightly, run :MasonUpdate, then
+-- :MasonInstall --force ols@nightly and restart Neovim.
+-- The nightly tag stays the same between builds, so force a reinstall.
 M.setup = function()
   require("mason").setup({
     ui = {
@@ -27,7 +30,7 @@ M.setup = function()
       "superhtml",
       "tailwindcss",
       "templ",
-      "tsgo",
+      "tsc",
       "yamlls",
       "zls",
     },

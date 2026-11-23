@@ -1,4 +1,9 @@
 {
+  "show_completion_documentation": false,
+  "show_completions_on_input": false,
+  "completions": {
+    "lsp": true
+  },
   "diff_view_style": "split",
   "markdown_preview": {
     "font_family": "Arial"
@@ -10,7 +15,7 @@
     "inline": {
       "enabled": false
     },
-    "include_warnings": true
+    "include_warnings": false
   },
   "use_auto_surround": false,
   "use_autoclose": false,
@@ -42,8 +47,8 @@
   "disable_ai": false,
   "format_on_save": "off",
   "theme": {
-    "mode": "light",
-    "light": "One Light",
+    "mode": "dark",
+    "light": "Solarized Light",
     "dark": "Catppuccin Frappé",
   },
   "buffer_font_size": 16.0,
@@ -60,7 +65,8 @@
     "enabled": false,
   },
   "gutter": {
-    "line_numbers": true,
+    "runnables": false,
+    "line_numbers": false,
     "folds": false,
   },
   "toolbar": {
@@ -74,7 +80,10 @@
     "enabled": false,
   },
   "git": {
-    "git_gutter": "tracked_files",
+    "show_stage_restore_buttons": false,
+    "enable_status": true,
+    "disable_git": false,
+    "git_gutter": "hide",
     "inline_blame": {
       "enabled": false,
     },

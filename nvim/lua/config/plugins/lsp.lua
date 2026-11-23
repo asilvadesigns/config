@@ -141,9 +141,9 @@ M.setup = function()
 
 
   --- TYPESCRIPT
-  vim.lsp.config("tsgo", {
+  vim.lsp.config("tsc", {
     cmd = {
-      vim.fn.stdpath("data") .. "/mason/bin/tsgo",
+      vim.fn.stdpath("data") .. "/mason/bin/tsc",
       "--lsp",
       "--stdio",
     },
@@ -155,7 +155,7 @@ M.setup = function()
       },
     },
   })
-  vim.lsp.enable("tsgo")
+  vim.lsp.enable("tsc")
 
   --- POSTGRESQL
   vim.lsp.config("postgres_lsp", {

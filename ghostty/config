@@ -1,10 +1,10 @@
 # THEMEs: light
 # theme = "circadia-light"
-theme = "iTerm2 Solarized Light"
+# theme = "iTerm2 Solarized Light"
 # theme = "One Half Light"
 
 # THEMEs: dark
-# theme = "Catppuccin Frappe"
+theme = "Catppuccin Frappe"
 # theme = "circadia-dark-ember"
 # theme = "circadia-dark-forest"
 # theme = "circadia-dark-plum"
@@ -28,6 +28,8 @@ adjust-cursor-thickness = 4
 # FONT_SIZE: desktop
 adjust-cell-height = -2
 adjust-cursor-height = -2
+# adjust-cell-height = -6
+# adjust-cursor-height = -6
 font-size = 14
 
 font-thicken = true
