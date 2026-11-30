@@ -13,12 +13,12 @@ _G.grug_instance_global = "grug-instance-global"
 _G.grug_instance_local = "grug-instance-local"
 _G.hide_all = false
 _G.show_cursorline = true
-_G.show_diagnostics = true
+_G.show_diagnostics = false
 _G.show_diagnostics_text = false
 _G.show_diagnostics_underline = true
 _G.show_gitblame = false
 _G.show_gitsigns = true
-_G.show_illuminate = false
+_G.show_illuminate = true
 _G.show_indent_lines = false
 _G.show_inlay_hints = false
 _G.show_invisible_chars = false
@@ -28,7 +28,7 @@ _G.show_treesitter_context = false
 _G.show_winbar = true
 
 --- NOTE: both must be false to hide on init
-_G.show_line_numbers = false
+_G.show_line_numbers = true
 _G.show_relative_line_numbers = false
 
 if vim.loader then
@@ -555,7 +555,7 @@ require("lazy").setup({
               -- Opening a file can replace the session.
               local state = require("diffbandit.state")
               session = state.sessions[vim.api.nvim_get_current_tabpage()]
-                or session
+                  or session
             end
           end
 
@@ -607,6 +607,7 @@ require("lazy").setup({
     },
     {
       "RRethy/vim-illuminate",
+      enabled = false,
       cmd = "ToggleIlluminate",
       config = plugin_config("illuminate"),
     },

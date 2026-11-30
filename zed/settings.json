@@ -70,11 +70,11 @@
     "folds": false,
   },
   "toolbar": {
-    "breadcrumbs": true,
+    "breadcrumbs": false,
     "quick_actions": false,
   },
   "tab_bar": {
-    "show": false,
+    "show": true,
   },
   "preview_tabs": {
     "enabled": false,
@@ -103,6 +103,9 @@
   },
   "status_bar": {
     "experimental.show": true,
+  },
+  "title_bar": {
+    "show": "never",
   },
   "vertical_scroll_margin": 0,
 }

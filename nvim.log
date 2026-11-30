@@ -118,3 +118,4 @@ WRN 2026-09-21T16:21:24.002 ?.67812    server_start:197: Failed to start server:
 WRN 2026-09-21T16:22:44.940 ?.68587    server_start:197: Failed to start server: operation not permitted: /var/folders/s_/cplsvq113txghtq9l7jv1m5w0000gp/T/nvim.albertos/OsVgM5/nvim.68587.0
 WRN 2026-11-10T08:44:36.313 ?.71474    server_start:197: Failed to start server: operation not permitted: /var/folders/s_/cplsvq113txghtq9l7jv1m5w0000gp/T/nvim.albertos/p8zBGk/nvim.71474.0
 WRN 2026-11-20T11:44:48.784 ?.99583    server_start:197: Failed to start server: operation not permitted: /var/folders/s_/cplsvq113txghtq9l7jv1m5w0000gp/T/nvim.albertos/KA1ryY/nvim.99583.0
+WRN 2026-11-25T18:13:30.696 ?.88881    server_start:197: Failed to start server: operation not permitted: /var/folders/s_/cplsvq113txghtq9l7jv1m5w0000gp/T/nvim.albertos/NOP0hi/nvim.88881.0

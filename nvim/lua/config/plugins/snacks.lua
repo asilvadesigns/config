@@ -112,6 +112,15 @@ local MAX_WIDTH = 140
 local PRESET = "dropdown" -- dropdown | vscode | ivy | select
 
 M.setup = function()
+  vim.api.nvim_create_user_command("ToggleIlluminate", function()
+    _G.show_illuminate = not _G.show_illuminate
+    if _G.show_illuminate then
+      Snacks.words.enable()
+    else
+      Snacks.words.disable()
+    end
+  end, {})
+
   require("snacks").setup({
     ---@class snacks.picker.Config
     picker = {
@@ -204,6 +213,16 @@ M.setup = function()
     },
     profiler = {
       enabled = false,
+    },
+    words = {
+      enabled = _G.show_illuminate,
+      debounce = 50,
+      modes = { "n" },
+      filter = function(buf)
+        return vim.g.snacks_words ~= false
+          and vim.b[buf].snacks_words ~= false
+          and not vim.tbl_contains({ "NvimTree", "fugitiveblame", "fyler", "grug-far", "markdown", "oil" }, vim.bo[buf].filetype)
+      end,
     },
     indent = {
       enabled = _G.show_indent_lines,

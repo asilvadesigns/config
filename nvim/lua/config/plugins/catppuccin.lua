@@ -57,6 +57,9 @@ local get_colors = function(c, cbg, bg, separator_bg)
     IlluminatedWordRead = { bg = utils.darken(c.blue, 0.20, c.base), style = {} },  -- c.red
     IlluminatedWordText = { bg = utils.darken(c.blue, 0.20, c.base), style = {} },  -- c.red
     IlluminatedWordWrite = { bg = utils.darken(c.blue, 0.20, c.base), style = {} }, -- c.red
+    LspReferenceRead = { link = "IlluminatedWordRead" },
+    LspReferenceText = { link = "IlluminatedWordText" },
+    LspReferenceWrite = { link = "IlluminatedWordWrite" },
 
     NvimTreeCursorLine = { bg = bg },                                               -- or c.base
     NvimTreeCursorLineNr = { bg = bg },                                             -- or c.base
