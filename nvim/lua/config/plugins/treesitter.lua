@@ -96,8 +96,10 @@ M.setup = function()
     end,
   })
 
-  -- The plugin loads on BufReadPost, so FileType may already have fired.
-  start(vim.api.nvim_get_current_buf())
+  -- Files may already be open when the deferred startup event fires.
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    start(bufnr)
+  end
 end
 
 return M

@@ -131,7 +131,11 @@ local function get_filename(buf_id, is_winbar, cwd)
     filepath = filepath:sub(1, - #filename - 1)
   end
 
-  local icon, color = require("nvim-web-devicons").get_icon_by_filetype(filetype, { color_icons = false })
+  local icon, color
+  local devicons = package.loaded["nvim-web-devicons"]
+  if devicons then
+    icon, color = devicons.get_icon_by_filetype(filetype, { color_icons = false })
+  end
   if icon == nil then
     color = ""
     icon = ""

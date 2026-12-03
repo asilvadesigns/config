@@ -1,7 +1,7 @@
 local M = {}
 
-M.setup = function()
-  require("diffbandit").setup({})
+M.setup = function(opts)
+  require("diffbandit").setup(opts or {})
 end
 
 return M

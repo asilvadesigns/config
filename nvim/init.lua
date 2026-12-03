@@ -17,7 +17,7 @@ _G.show_diagnostics = false
 _G.show_diagnostics_text = false
 _G.show_diagnostics_underline = true
 _G.show_gitblame = false
-_G.show_gitsigns = true
+_G.show_gitsigns = false
 _G.show_illuminate = true
 _G.show_indent_lines = false
 _G.show_inlay_hints = false
@@ -29,7 +29,7 @@ _G.show_winbar = true
 
 --- NOTE: both must be false to hide on init
 _G.show_line_numbers = true
-_G.show_relative_line_numbers = false
+_G.show_relative_line_numbers = true
 
 if vim.loader then
   vim.loader.enable()
@@ -234,45 +234,15 @@ local function plugin_config(name)
   end
 end
 
--- Opening a file immediately still loads its editing tools on demand.
-vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile", "FileType" }, {
-  group = vim.api.nvim_create_augroup("FileBufferPlugins", { clear = true }),
-  nested = true,
-  callback = function(event)
-    local name = vim.api.nvim_buf_get_name(event.buf)
-    if vim.bo[event.buf].buftype ~= "" or name == "" or name:match("^%w[%w+.-]*://") then
-      return
-    end
-    vim.api.nvim_buf_call(event.buf, function()
-      vim.api.nvim_exec_autocmds("User", { pattern = "FileBuffer", modeline = false })
-    end)
-    return true
-  end,
-})
-
--- Use the time spent choosing a file to prepare editing tools. Wait until Oil
--- has rendered, then yield between plugins so its listing can stay responsive.
+-- Prepare editing tools after startup without loading them from buffer events.
 vim.api.nvim_create_autocmd("User", {
   group = vim.api.nvim_create_augroup("EditingPluginWarmup", { clear = true }),
-  pattern = "OilEnter",
+  pattern = "VeryLazy",
   once = true,
   callback = function()
-    local plugins = {
-      "nvim-lspconfig",
-      "nvim-treesitter",
-      "nvim-ufo",
-      "nvim-scrollbar",
-      "nvim-hlslens",
-      "blink.cmp",
-    }
-    local function preload(index)
-      if not plugins[index] then
-        return
-      end
-      require("lazy").load({ plugins = { plugins[index] } })
-      vim.defer_fn(function() preload(index + 1) end, 50)
-    end
-    vim.defer_fn(function() preload(1) end, 150)
+    vim.defer_fn(function()
+      vim.api.nvim_exec_autocmds("User", { pattern = "DeferredEditing", modeline = false })
+    end, 200)
   end,
 })
 
@@ -280,10 +250,14 @@ require("lazy").setup({
   spec = {
     {
       "nvim-tree/nvim-web-devicons",
-      lazy = true,
+      event = "User DeferredEditing",
       opts = {
         variant = "light",
       },
+      config = function(_, opts)
+        require("nvim-web-devicons").setup(opts)
+        vim.api.nvim_exec_autocmds("User", { pattern = "RefreshWinbar", modeline = false })
+      end,
     },
     {
       "nvim-lua/plenary.nvim",
@@ -360,7 +334,7 @@ require("lazy").setup({
       branch = "refactor/v2",
       enabled = true,
       cmd = "ToggleScrollbar",
-      event = "User FileBuffer",
+      event = "User DeferredEditing",
       config = plugin_config("scrollbar"),
     },
     {
@@ -446,7 +420,7 @@ require("lazy").setup({
     },
     {
       "neovim/nvim-lspconfig",
-      event = "User FileBuffer",
+      event = "User DeferredEditing",
       dependencies = { "b0o/schemastore.nvim" },
       config = plugin_config("lsp"),
     },
@@ -510,6 +484,25 @@ require("lazy").setup({
       config = plugin_config("neogit"),
     },
     {
+      "sindrets/diffview.nvim",
+      cmd = {
+        "DiffviewOpen",
+        "DiffviewClose",
+        "DiffviewFileHistory",
+        "DiffviewFocusFiles",
+        "DiffviewToggleFiles",
+        "DiffviewRefresh",
+        "DiffviewLog",
+      },
+      keys = {
+        { "<leader>vd", "<CMD>DiffviewOpen<CR>", desc = "Git diff (working tree)" },
+        { "<leader>vs", "<CMD>DiffviewOpen --cached<CR>", desc = "Git diff (staged)" },
+        { "<leader>vh", "<CMD>DiffviewFileHistory<CR>", desc = "Git history" },
+        { "<leader>vq", "<CMD>DiffviewClose<CR>", desc = "Close Git diff" },
+      },
+      opts = {},
+    },
+    {
       "CoreyKaylor/diffbandit.nvim",
       cmd = {
         "DiffBandit",
@@ -525,42 +518,8 @@ require("lazy").setup({
         "DiffBanditGitCheckout",
         "DiffBanditMerge",
       },
-      -- Work around Enter only focusing the previous diff when previews are off.
       config = function(_, opts)
-        require("diffbandit").setup(opts)
-
-        local panel = require("diffbandit.panel")
-        local original_focus = panel.focus_diff
-
-        panel.focus_diff = function(session)
-          local nav = session.panel
-          if nav and vim.api.nvim_get_current_win() == nav.nav_win then
-            local line = vim.api.nvim_win_get_cursor(nav.nav_win)[1]
-            local row = (nav.rows or {})[line]
-
-            if row and row.type == "file" then
-              local entry = row.entry or {}
-              local ok
-
-              if entry.kind == "unmerged" or entry.status == "U" then
-                ok = session:open_merge_file(row.index)
-              else
-                ok = session:goto_queue_file(row.index)
-              end
-
-              if not ok then
-                return
-              end
-
-              -- Opening a file can replace the session.
-              local state = require("diffbandit.state")
-              session = state.sessions[vim.api.nvim_get_current_tabpage()]
-                  or session
-            end
-          end
-
-          original_focus(session)
-        end
+        require("config.plugins.diffbandit").setup(opts)
       end,
       opts = {
         git = {
@@ -572,7 +531,13 @@ require("lazy").setup({
     },
     {
       "lewis6991/gitsigns.nvim",
-      keys = { "]g", "[g", "gl" },
+      event = "User DeferredEditing",
+      keys = {
+        "]g",
+        "[g",
+        "gl",
+        { "<leader>hp", "<CMD>Gitsigns preview_hunk<CR>", desc = "Preview Git hunk" },
+      },
       cmd = { "Gitsigns", "ToggleGitBlame", "ToggleGitSigns" },
       config = plugin_config("gitsigns"),
     },
@@ -647,14 +612,14 @@ require("lazy").setup({
       -- NOTE: you may need to rm -rf ~/.local/share/nvim/site/parser/
       "nvim-treesitter/nvim-treesitter",
       enabled = true,
-      event = "User FileBuffer",
+      event = "User DeferredEditing",
       branch = "main",
       build = ":TSUpdate",
       config = plugin_config("treesitter"),
     },
     {
       "kevinhwang91/nvim-ufo",
-      event = "User FileBuffer",
+      event = "User DeferredEditing",
       dependencies = { "kevinhwang91/promise-async" },
       config = plugin_config("ufo"),
     },
