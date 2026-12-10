@@ -269,7 +269,7 @@ M.setup = function()
       enabled = true,
       preset = {
         keys = {
-          { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+          { icon = " ", key = "f", desc = "Find File", action = function() Snacks.picker.files() end },
           { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
           { icon = " ", key = "x", desc = "Oil", action = ":Oil" },
           { icon = " ", key = "s", desc = "Search", action = ":SearchProject" },

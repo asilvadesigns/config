@@ -96,7 +96,7 @@ M.setup = function()
     end,
   })
 
-  -- Files may already be open when the deferred startup event fires.
+  -- Start highlighting the file that triggered lazy loading.
   for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
     start(bufnr)
   end

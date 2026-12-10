@@ -234,15 +234,31 @@ local function plugin_config(name)
   end
 end
 
--- Prepare editing tools after startup without loading them from buffer events.
-vim.api.nvim_create_autocmd("User", {
-  group = vim.api.nvim_create_augroup("EditingPluginWarmup", { clear = true }),
-  pattern = "VeryLazy",
-  once = true,
-  callback = function()
-    vim.defer_fn(function()
-      vim.api.nvim_exec_autocmds("User", { pattern = "DeferredEditing", modeline = false })
-    end, 200)
+local editing_plugins = vim.api.nvim_create_augroup("EditingPlugins", { clear = true })
+
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+  group = editing_plugins,
+  desc = "Load editing tools when a file opens",
+  nested = true,
+  callback = function(event)
+    local name = vim.api.nvim_buf_get_name(event.buf)
+    if name == "" or vim.bo[event.buf].buftype ~= "" or name:match("^%w[%w+.-]*://") then
+      return
+    end
+    vim.api.nvim_exec_autocmds("User", { pattern = "FileBuffer", modeline = false })
+    return true
+  end,
+})
+
+vim.api.nvim_create_autocmd("InsertEnter", {
+  group = editing_plugins,
+  desc = "Load insert-mode tools when editing",
+  callback = function(event)
+    if vim.bo[event.buf].buftype ~= "" then
+      return
+    end
+    vim.api.nvim_exec_autocmds("User", { pattern = "EditingInsert", modeline = false })
+    return true
   end,
 })
 
@@ -250,7 +266,7 @@ require("lazy").setup({
   spec = {
     {
       "nvim-tree/nvim-web-devicons",
-      event = "User DeferredEditing",
+      event = "User FileBuffer",
       opts = {
         variant = "light",
       },
@@ -334,7 +350,7 @@ require("lazy").setup({
       branch = "refactor/v2",
       enabled = true,
       cmd = "ToggleScrollbar",
-      event = "User DeferredEditing",
+      event = _G.show_scrollbar and "User FileBuffer" or nil,
       config = plugin_config("scrollbar"),
     },
     {
@@ -342,6 +358,9 @@ require("lazy").setup({
       enabled = false,
       cmd = { "ScrollViewDisable", "ScrollViewEnable", "ScrollViewRefresh", "ScrollViewToggle" },
       event = "VeryLazy",
+      init = function()
+        require("config.plugins.scrollview").register_commands()
+      end,
       config = plugin_config("scrollview"),
     },
     {
@@ -374,7 +393,8 @@ require("lazy").setup({
     },
     {
       "windwp/nvim-autopairs",
-      event = "InsertEnter",
+      event = "User EditingInsert",
+      cmd = "ToggleAutoPairs",
       config = plugin_config("autopairs"),
     },
     {
@@ -420,14 +440,17 @@ require("lazy").setup({
     },
     {
       "neovim/nvim-lspconfig",
-      event = "User DeferredEditing",
-      dependencies = { "b0o/schemastore.nvim" },
+      event = "User FileBuffer",
       config = plugin_config("lsp"),
+    },
+    {
+      "b0o/schemastore.nvim",
+      lazy = true,
     },
     {
       "saghen/blink.cmp",
       version = "1.*",
-      event = { "InsertEnter", "CmdlineEnter" },
+      event = { "User EditingInsert", "CmdlineEnter" },
       cmd = "ToggleCompletion",
       opts_extend = { "sources.default" },
       config = plugin_config("blink"),
@@ -531,7 +554,7 @@ require("lazy").setup({
     },
     {
       "lewis6991/gitsigns.nvim",
-      event = "User DeferredEditing",
+      event = "User FileBuffer",
       keys = {
         "]g",
         "[g",
@@ -612,14 +635,14 @@ require("lazy").setup({
       -- NOTE: you may need to rm -rf ~/.local/share/nvim/site/parser/
       "nvim-treesitter/nvim-treesitter",
       enabled = true,
-      event = "User DeferredEditing",
+      event = "User FileBuffer",
       branch = "main",
       build = ":TSUpdate",
       config = plugin_config("treesitter"),
     },
     {
       "kevinhwang91/nvim-ufo",
-      event = "User DeferredEditing",
+      event = "User FileBuffer",
       dependencies = { "kevinhwang91/promise-async" },
       config = plugin_config("ufo"),
     },
@@ -666,7 +689,6 @@ require("lazy").setup({
 })
 
 require("config.lastplace")
-require("config.plugins.scrollview").register_commands()
 require("config.tabbar")
 require("config.winbar")
 

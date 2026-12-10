@@ -68,18 +68,20 @@ M.setup = function()
   vim.lsp.enable("superhtml")
 
   --- JSON
-  local jsonok, schemastore = pcall(require, "schemastore")
-  if jsonok then
-    vim.lsp.config("jsonls", {
-      settings = {
-        json = {
-          schemas = schemastore.json.schemas(),
-          validate = { enable = true },
-        },
+  vim.lsp.config("jsonls", {
+    before_init = function(_, config)
+      local ok, schemastore = pcall(require, "schemastore")
+      if ok then
+        config.settings.json.schemas = schemastore.json.schemas()
+      end
+    end,
+    settings = {
+      json = {
+        validate = { enable = true },
       },
-    })
-    vim.lsp.enable("jsonls")
-  end
+    },
+  })
+  vim.lsp.enable("jsonls")
 
   --- GLSL
   vim.lsp.config("glsl_analyzer", {})
